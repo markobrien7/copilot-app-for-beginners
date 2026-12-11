@@ -18,6 +18,16 @@ describe("filterBooks", () => {
     expect(results.map((book) => book.title)).toEqual(["The Hobbit"]);
   });
 
+  it("returns the same books for uppercase and lowercase searches", () => {
+    const author = books[0].author;
+    const titles = (searchTerm: string) =>
+      filterBooks(books, { ...defaultFilters, searchTerm }).map((book) => book.title);
+
+    expect(titles("HOBBIT")).toEqual(titles("hobbit"));
+    expect(titles(author.toUpperCase())).toEqual(titles(author.toLowerCase()));
+    expect(titles(author.toLowerCase()).length).toBeGreaterThan(0);
+  });
+
   it("filters by genre and reading status together", () => {
     const results = filterBooks(books, {
       ...defaultFilters,
